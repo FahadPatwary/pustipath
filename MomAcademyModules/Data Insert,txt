@@ -1,0 +1,428 @@
+-- ============================================
+-- INSERT EDUCATIONAL VIDEOS (Super Mom Academy)
+-- ============================================
+
+-- MODULE 1: গর্ভবতী নারীর পরিচর্যা (Care for Pregnant Women)
+-- Lesson 1.1: গর্ভাবস্থায় পুষ্টি এবং জীবনযাপন
+INSERT INTO educational_videos (id, title_bn, title_en, description_bn, video_url, thumbnail_url, duration_seconds, category, difficulty_level, xp_points, is_published) VALUES 
+('10000000-0000-0000-0000-000000000001', 
+ 'গর্ভাবস্থায় পুষ্টি এবং জীবনযাপন', 
+ 'Nutrition and Lifestyle during Pregnancy',
+ 'গর্ভবতী মায়ের যত্ন অত্যন্ত গুরুত্বপূর্ণ। গর্ভবতী মাকে অবশ্যই শক্তিদায়ক, শরীর বৃদ্ধিকারক এবং রোগ প্রতিরোধক সুষম খাবার খেতে হবে এবং স্বাভাবিকের চেয়ে প্রতি বেলায় অন্তত এক মুঠো খাবার বেশি খেতে হবে। তার খাদ্যতালিকায় প্রোটিন, আয়রন, ফলিক এসিড, ভিটামিন সি এবং আয়োডিন থাকতে হবে। মাকে প্রতিদিন রাতে অন্তত ৮ ঘণ্টা ঘুমাতে হবে এবং দিনে কমপক্ষে ২ ঘণ্টা বিশ্রাম নিতে হবে।',
+ 'https://youtu.be/placeholder1',
+ 'https://via.placeholder.com/640x360.png?text=Lesson+1.1',
+ 300,
+ 'maternal_nutrition',
+ 'beginner',
+ 10,
+ true);
+
+-- Lesson 1.2: গর্ভকালীন স্বাস্থ্য পরীক্ষা (এএনসি) এবং বিপদচিহ্ন
+INSERT INTO educational_videos (id, title_bn, title_en, description_bn, video_url, thumbnail_url, duration_seconds, category, difficulty_level, xp_points, is_published) VALUES 
+('10000000-0000-0000-0000-000000000002',
+ 'গর্ভকালীন স্বাস্থ্য পরীক্ষা (এএনসি) এবং বিপদচিহ্ন',
+ 'Antenatal Care and Danger Signs',
+ 'গর্ভাবস্থায় একজন মাকে কমপক্ষে চারবার স্বাস্থ্যকেন্দ্রে গিয়ে চেকআপ করাতে হবে। সময়সূচি: প্রথমবার ৪ মাসের মধ্যে, দ্বিতীয়বার ৬-৭ মাসের মধ্যে, তৃতীয়বার ৮ মাসে এবং চতুর্থবার ৯ মাসে। পাঁচটি বিপদচিহ্ন: রক্তস্রাব, তীব্র মাথাব্যথা ও পানি আসা, তিন দিনের বেশি জ্বর, বিলম্বিত প্রসব, এবং খিঁচুনি।',
+ 'https://youtu.be/placeholder2',
+ 'https://via.placeholder.com/640x360.png?text=Lesson+1.2',
+ 350,
+ 'maternal_nutrition',
+ 'beginner',
+ 10,
+ true);
+
+-- MODULE 2: নবজাতকের পরিচর্যা (০-২৮ দিন) (Newborn Care)
+-- Lesson 2.1: তাৎক্ষণিক যত্ন এবং বুকের দুধ খাওয়ানো
+INSERT INTO educational_videos (id, title_bn, title_en, description_bn, video_url, thumbnail_url, duration_seconds, category, difficulty_level, xp_points, is_published) VALUES 
+('20000000-0000-0000-0000-000000000001',
+ 'তাৎক্ষণিক যত্ন এবং বুকের দুধ খাওয়ানো',
+ 'Immediate Care and Breastfeeding',
+ 'জন্মের পরপরই নবজাতককে পরিষ্কার কাপড় দিয়ে মুছে মাথাসহ মুড়িয়ে রাখতে হবে। ৭২ ঘণ্টা আগে গোসল করানো যাবে না। জন্মের ১ ঘণ্টার মধ্যে শালদুধ খাওয়াতে হবে। সঠিক সংযোগের লক্ষণ: মুখ বড় করে হাঁ করা, নিচের ঠোঁট উল্টানো, থুতনি স্তনে লাগা। প্রথম ৬ মাস শুধুমাত্র বুকের দুধ খাওয়াতে হবে।',
+ 'https://youtu.be/placeholder3',
+ 'https://via.placeholder.com/640x360.png?text=Lesson+2.1',
+ 320,
+ 'breastfeeding',
+ 'beginner',
+ 15,
+ true);
+
+-- Lesson 2.2: নবজাতকের বিপদচিহ্ন
+INSERT INTO educational_videos (id, title_bn, title_en, description_bn, video_url, thumbnail_url, duration_seconds, category, difficulty_level, xp_points, is_published) VALUES 
+('20000000-0000-0000-0000-000000000002',
+ 'নবজাতকের বিপদচিহ্ন',
+ 'Newborn Danger Signs',
+ 'নবজাতকের ৯টি বিপদচিহ্ন: ১) দুধ খেতে না পারা, ২) নিস্তেজ হয়ে যাওয়া, ৩) জ্বর বা ঠাণ্ডা শরীর, ৪) খিঁচুনি, ৫) দ্রুত শ্বাস বা বুক ডেবে যাওয়া, ৬) নাভি পাকা বা চোখে পুঁজ, ৭) গায়ে পুঁজযুক্ত ফুসকুড়ি, ৮) পেট ফুলে বমি, ৯) ১৪ দিনের বেশি জন্ডিস।',
+ 'https://youtu.be/placeholder4',
+ 'https://via.placeholder.com/640x360.png?text=Lesson+2.2',
+ 280,
+ 'hygiene',
+ 'beginner',
+ 15,
+ true);
+
+-- MODULE 3: শিশুর পুষ্টি এবং পরিপূরক (বাড়তি) খাবার (Child Nutrition)
+-- Lesson 3.1: কঠিন খাবার শুরু করা (৬-২৩ মাস)
+INSERT INTO educational_videos (id, title_bn, title_en, description_bn, video_url, thumbnail_url, duration_seconds, category, difficulty_level, xp_points, is_published) VALUES 
+('30000000-0000-0000-0000-000000000001',
+ 'কঠিন খাবার শুরু করা (৬-২৩ মাস)',
+ 'Introducing Solid Foods (6-23 months)',
+ '৬ মাস পর পরিপূরক খাবার শুরু করতে হবে। ৬-৮ মাস: দিনে ২ বার আধা বাটি নরম খাবার। ৯-১১ মাস: দিনে ৩ বার আধা বাটি ও ১-২ বার নাস্তা। ১২-২৩ মাস: দিনে ৩ বার এক বাটি পারিবারিক খাবার। চারটি খাদ্যগোষ্ঠী: শস্য, ডাল, প্রাণীজ খাবার, শাকসবজি/ফল।',
+ 'https://youtu.be/placeholder5',
+ 'https://via.placeholder.com/640x360.png?text=Lesson+3.1',
+ 340,
+ 'complementary_feeding',
+ 'intermediate',
+ 20,
+ true);
+
+-- Lesson 3.2: খাদ্য নিরাপত্তা এবং অসুস্থ শিশুকে খাওয়ানো
+INSERT INTO educational_videos (id, title_bn, title_en, description_bn, video_url, thumbnail_url, duration_seconds, category, difficulty_level, xp_points, is_published) VALUES 
+('30000000-0000-0000-0000-000000000002',
+ 'খাদ্য নিরাপত্তা এবং অসুস্থ শিশুকে খাওয়ানো',
+ 'Food Safety and Feeding a Sick Child',
+ 'সাবান ও পানি দিয়ে হাত ধুতে হবে। অসুস্থ শিশুকে ঘন ঘন বুকের দুধ ও নরম খাবার দিতে হবে। সুস্থ হওয়ার পর ১-২ সপ্তাহ পর্যন্ত প্রতিদিন এক বেলা বাড়তি খাবার দিতে হবে। খাবারের পরিমাণ কমানো যাবে না।',
+ 'https://youtu.be/placeholder6',
+ 'https://via.placeholder.com/640x360.png?text=Lesson+3.2',
+ 310,
+ 'complementary_feeding',
+ 'intermediate',
+ 20,
+ true);
+
+-- MODULE 4: শিশুর অপুষ্টি এবং অসুস্থতা প্রতিরোধ (Preventing Malnutrition)
+-- Lesson 4.1: অপুষ্টি এবং অনুপুষ্টির ঘাটতি সম্পর্কে ধারণা
+INSERT INTO educational_videos (id, title_bn, title_en, description_bn, video_url, thumbnail_url, duration_seconds, category, difficulty_level, xp_points, is_published) VALUES 
+('40000000-0000-0000-0000-000000000001',
+ 'অপুষ্টি এবং অনুপুষ্টির ঘাটতি সম্পর্কে ধারণা',
+ 'Understanding Malnutrition and Deficiencies',
+ 'অপুষ্টির প্রকার: খর্বাকৃতি, ক্ষীণকায়, স্বল্প ওজন। মারাত্মক অপুষ্টি: ম্যারাসমাস ও কোয়াশিয়রকর। অণুপুষ্টির ঘাটতি: আয়রনে রক্তস্বল্পতা, ভিটামিন এ-তে রাতকানা, আয়োডিনে গলগণ্ড, ভিটামিন সি-তে স্কার্ভি, ভিটামিন ডি-তে রিকেটস।',
+ 'https://youtu.be/placeholder7',
+ 'https://via.placeholder.com/640x360.png?text=Lesson+4.1',
+ 360,
+ 'maternal_nutrition',
+ 'intermediate',
+ 20,
+ true);
+
+-- Lesson 4.2: সাধারণ শিশু রোগের ব্যবস্থাপনা (ডায়রিয়া এবং নিউমোনিয়া)
+INSERT INTO educational_videos (id, title_bn, title_en, description_bn, video_url, thumbnail_url, duration_seconds, category, difficulty_level, xp_points, is_published) VALUES 
+('40000000-0000-0000-0000-000000000002',
+ 'সাধারণ শিশু রোগের ব্যবস্থাপনা (ডায়রিয়া এবং নিউমোনিয়া)',
+ 'Managing Common Childhood Illnesses (Diarrhea & Pneumonia)',
+ 'ডায়রিয়া: প্রতিবার পাতলা পায়খানার পর ওআরএস ও জিংক দিতে হবে। নিউমোনিয়ার লক্ষণ: দ্রুত শ্বাস ও বুক ডেবে যাওয়া। ০-২ মাস: ৬০+/মিনিট, ২-১২ মাস: ৫০+/মিনিট, ১-৫ বছর: ৪০+/মিনিট শ্বাস দ্রুত।',
+ 'https://youtu.be/placeholder8',
+ 'https://via.placeholder.com/640x360.png?text=Lesson+4.2',
+ 330,
+ 'hygiene',
+ 'intermediate',
+ 20,
+ true);
+
+
+
+
+
+Insert Quizzes for Each Lesson
+
+
+ -- ============================================
+-- INSERT QUIZZES (Each video has 3 questions)
+-- ============================================
+
+-- MODULE 1: Lesson 1.1 Quizzes
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('a0000000-0000-0000-0000-000000000001', 
+ '10000000-0000-0000-0000-000000000001',
+ 'গর্ভবতী মাকে প্রতি বেলায় স্বাভাবিকের চেয়ে কতটুকু খাবার বেশি খেতে হবে?',
+ 'How much extra food should a pregnant woman eat per meal?',
+ '["এক চামচ", "এক মুঠো", "দুই মুঠো", "অর্ধেক বাটি"]'::jsonb,
+ 1,
+ 5);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('a0000000-0000-0000-0000-000000000002',
+ '10000000-0000-0000-0000-000000000001',
+ 'একজন গর্ভবতী মায়ের প্রতিদিন কত ঘণ্টা ঘুম ও বিশ্রামের প্রয়োজন?',
+ 'How many hours of sleep and rest does a pregnant woman need daily?',
+ '["৬ ঘণ্টা ঘুম, ১ ঘণ্টা বিশ্রাম", "৭ ঘণ্টা ঘুম, ১ ঘণ্টা বিশ্রাম", "৮ ঘণ্টা ঘুম, ২ ঘণ্টা বিশ্রাম", "১০ ঘণ্টা ঘুম, ৩ ঘণ্টা বিশ্রাম"]'::jsonb,
+ 2,
+ 5);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('a0000000-0000-0000-0000-000000000003',
+ '10000000-0000-0000-0000-000000000001',
+ 'কোন ভিটামিন শরীরকে আয়রন শোষণে সাহায্য করে?',
+ 'Which vitamin helps the body absorb iron more effectively?',
+ '["ভিটামিন এ", "ভিটামিন বি", "ভিটামিন সি", "ভিটামিন ডি"]'::jsonb,
+ 2,
+ 5);
+
+-- MODULE 1: Lesson 1.2 Quizzes
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('a0000000-0000-0000-0000-000000000004',
+ '10000000-0000-0000-0000-000000000002',
+ 'গর্ভাবস্থায় একজন মাকে কমপক্ষে কতবার স্বাস্থ্যকেন্দ্রে চেকআপ করাতে হবে?',
+ 'What is the minimum number of times a pregnant woman should visit a health center for a checkup?',
+ '["২ বার", "৩ বার", "৪ বার", "৫ বার"]'::jsonb,
+ 2,
+ 5);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('a0000000-0000-0000-0000-000000000005',
+ '10000000-0000-0000-0000-000000000002',
+ 'গর্ভকালীন চারটি স্বাস্থ্য পরীক্ষা কোন কোন মাসে করাতে হবে?',
+ 'At what specific months should the four antenatal checkups occur?',
+ '["৩,৫,৭,৮ মাসে", "৪,৬-৭,৮,৯ মাসে", "৫,৬,৭,৮ মাসে", "২,৪,৬,৮ মাসে"]'::jsonb,
+ 1,
+ 5);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('a0000000-0000-0000-0000-000000000006',
+ '10000000-0000-0000-0000-000000000002',
+ 'গর্ভাবস্থায় বা প্রসবের সময় জরুরি চিকিৎসার প্রয়োজন হয় এমন তিনটি বিপদচিহ্ন নির্বাচন করুন।',
+ 'Select three danger signs during pregnancy that require immediate medical attention.',
+ '["রক্তস্রাব, জ্বর, খিচুনি", "সর্দি, কাশি, বমি", "মাথাব্যথা, ক্লান্তি, অবসাদ", "পেটব্যথা, অম্বল, গ্যাস"]'::jsonb,
+ 0,
+ 10);
+
+-- MODULE 2: Lesson 2.1 Quizzes
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('b0000000-0000-0000-0000-000000000001',
+ '20000000-0000-0000-0000-000000000001',
+ 'নবজাতককে প্রথমবারের মতো গোসল করানোর জন্য কতক্ষণ অপেক্ষা করতে হবে?',
+ 'How long should you wait before giving a newborn their first bath?',
+ '["২৪ ঘণ্টা", "৪৮ ঘণ্টা", "৭২ ঘণ্টা", "৯৬ ঘণ্টা"]'::jsonb,
+ 2,
+ 5);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('b0000000-0000-0000-0000-000000000002',
+ '20000000-0000-0000-0000-000000000001',
+ 'মায়ের প্রথম হালকা হলুদ রঙের দুধকে কী বলে এবং এটি কেন গুরুত্বপূর্ণ?',
+ 'What is the yellowish first milk called, and why is it important?',
+ '["সর দুধ, পুষ্টির জন্য", "শালদুধ, শিশুর প্রথম টিকা হিসেবে", "মধু, এনার্জির জন্য", "পানি, হাইড্রেশনের জন্য"]'::jsonb,
+ 1,
+ 10);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('b0000000-0000-0000-0000-000000000003',
+ '20000000-0000-0000-0000-000000000001',
+ 'সঠিকভাবে বুকের দুধ খাওয়ানোর জন্য শিশুর সঠিক সংযোগের লক্ষণ কোনটি?',
+ 'Which is a sign of proper breastfeeding attachment?',
+ '["মুখ বন্ধ থাকা, ঠোঁট ভেতরের দিকে", "মুখ বড় করে হাঁ করা, নিচের ঠোঁট উল্টানো", "শিশুর নাক বন্ধ থাকা", "শুধু স্তনের ডগা চোষা"]'::jsonb,
+ 1,
+ 5);
+
+-- MODULE 2: Lesson 2.2 Quizzes
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('b0000000-0000-0000-0000-000000000004',
+ '20000000-0000-0000-0000-000000000002',
+ 'নবজাতকের শরীর যদি অস্বাভাবিকভাবে ঠাণ্ডা হয়ে যায়, তবে যত্নকারীর কী করা উচিত?',
+ 'If a newborn''s body becomes abnormally cold, what should the caregiver do?',
+ '["উষ্ণ রাখার চেষ্টা করা", "ঘরের তাপমাত্রায় রাখা", "দ্রুত হাসপাতালে নেওয়া", "গরম পানি দিয়ে গোসল করানো"]'::jsonb,
+ 2,
+ 5);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('b0000000-0000-0000-0000-000000000005',
+ '20000000-0000-0000-0000-000000000002',
+ 'দ্রুত শ্বাস নেওয়া এবং শ্বাস নেওয়ার সময় বুক ডেবে যাওয়া বিপদের লক্ষণ। (সত্য নাকি মিথ্যা?)',
+ 'Fast breathing and chest indrawing are signs of danger. True or False?',
+ '["সত্য", "মিথ্যা"]'::jsonb,
+ 0,
+ 5);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('b0000000-0000-0000-0000-000000000006',
+ '20000000-0000-0000-0000-000000000002',
+ 'কত দিনের বেশি জন্ডিস থাকলে তা নবজাতকের জন্য বিপদচিহ্ন হিসেবে ধরা হয়?',
+ 'Jaundice is considered a danger sign if it lasts for more than how many days?',
+ '["৭ দিন", "১০ দিন", "১৪ দিন", "২১ দিন"]'::jsonb,
+ 2,
+ 5);
+
+-- MODULE 3: Lesson 3.1 Quizzes
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('c0000000-0000-0000-0000-000000000001',
+ '30000000-0000-0000-0000-000000000001',
+ 'ঠিক কত বয়স (দিনে) পূর্ণ হলে পরিপূরক বা বাড়তি খাবার দেওয়া শুরু করতে হবে?',
+ 'At what exact age (in days) should complementary feeding be introduced?',
+ '["১২০ দিন", "১৫০ দিন", "১৮০ দিন", "২০০ দিন"]'::jsonb,
+ 2,
+ 5);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('c0000000-0000-0000-0000-000000000002',
+ '30000000-0000-0000-0000-000000000001',
+ '৯-১১ মাস বয়সী শিশুকে প্রতিদিন কতটুকু এবং কতবার খাবার দিতে হবে?',
+ 'How much food and how often should a 9-11 month old child be fed daily?',
+ '["১/২ বাটি, ২ বার", "১/২ বাটি, ৩ বার", "১ বাটি, ২ বার", "১ বাটি, ৩ বার"]'::jsonb,
+ 1,
+ 5);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('c0000000-0000-0000-0000-000000000003',
+ '30000000-0000-0000-0000-000000000001',
+ 'শিশুর প্রতিদিনের খাবারে যে চারটি প্রধান খাদ্যগোষ্ঠী থাকা উচিত সেগুলো নির্বাচন করুন।',
+ 'Select the four key food groups for a child''s daily meals.',
+ '["শস্য/কন্দ, ডাল/বীজ, প্রাণীজ খাবার, সবজি/ফল", "ভাত, ডাল, তেল, লবণ", "দুধ, ডিম, মাংস, মাছ", "রুটি, চাল, ডাল, পানি"]'::jsonb,
+ 0,
+ 10);
+
+-- MODULE 3: Lesson 3.2 Quizzes
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('c0000000-0000-0000-0000-000000000004',
+ '30000000-0000-0000-0000-000000000002',
+ 'শিশুকে খাওয়ানোর আগে হাত ধোয়ার জন্য কী ব্যবহার করতে হবে?',
+ 'What must be used to wash hands before feeding a child?',
+ '["শুধু পানি", "সাবান এবং প্রবহমান পানি", "কাপড় দিয়ে মুছে", "কিছুর প্রয়োজন নেই"]'::jsonb,
+ 1,
+ 5);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('c0000000-0000-0000-0000-000000000005',
+ '30000000-0000-0000-0000-000000000002',
+ 'শিশু অসুস্থ হলে কি তার খাবারের পরিমাণ কমিয়ে দেওয়া উচিত?',
+ 'Should you reduce a child''s food intake when they are sick?',
+ '["হ্যাঁ, কমাতে হবে", "না, বাড়াতে হবে", "না, আগের মতো দিতে হবে", "সম্পূর্ণ বন্ধ করে দিতে হবে"]'::jsonb,
+ 1,
+ 5);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('c0000000-0000-0000-0000-000000000006',
+ '30000000-0000-0000-0000-000000000002',
+ 'অসুস্থতা থেকে সেরে ওঠার পর কতদিন পর্যন্ত শিশুকে প্রতিদিন এক বেলা বাড়তি খাবার দিতে হবে?',
+ 'How long should you provide an extra meal to a child after they recover from an illness?',
+ '["১-২ দিন", "১-২ সপ্তাহ", "১-২ মাস", "৬ মাস"]'::jsonb,
+ 1,
+ 5);
+
+-- MODULE 4: Lesson 4.1 Quizzes
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('d0000000-0000-0000-0000-000000000001',
+ '40000000-0000-0000-0000-000000000001',
+ 'কোনো শিশুর বয়স অনুপাতে উচ্চতা কম হলে তাকে ডাক্তারি পরিভাষায় কী বলা হয়?',
+ 'What is the medical term for a child who has a low height for their age?',
+ '["ওয়াস্টিং", "স্টান্টিং", "আন্ডারওয়েট", "ম্যারাসমাস"]'::jsonb,
+ 1,
+ 5);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('d0000000-0000-0000-0000-000000000002',
+ '40000000-0000-0000-0000-000000000001',
+ 'কোন মারাত্মক অপুষ্টির কারণে শিশুর শরীরে পানি জমে শরীর ফুলে যায়?',
+ 'Which severe malnutrition condition causes the child''s body to swell with fluid?',
+ '["ম্যারাসমাস", "কোয়াশিয়রকর", "রিকেটস", "স্কার্ভি"]'::jsonb,
+ 1,
+ 5);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('d0000000-0000-0000-0000-000000000003',
+ '40000000-0000-0000-0000-000000000001',
+ 'খাদ্যতালিকায় ভিটামিন "এ"-র অভাবে শিশুর কোন রোগ হতে পারে?',
+ 'A lack of Vitamin A in a child''s diet can lead to which disease?',
+ '["রক্তস্বল্পতা", "রাতকানা", "গলগণ্ড", "রিকেটস"]'::jsonb,
+ 1,
+ 5);
+
+-- MODULE 4: Lesson 4.2 Quizzes
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('d0000000-0000-0000-0000-000000000004',
+ '40000000-0000-0000-0000-000000000002',
+ 'ডায়রিয়ায় আক্রান্ত শিশুকে প্রতিবার পাতলা পায়খানার পর কোন দুটি নির্দিষ্ট চিকিৎসা দিতে হবে?',
+ 'What two specific treatments should be given to a child with diarrhea after every loose stool?',
+ '["পানি ও চিনি", "ওআরএস ও জিংক", "নারকেল পানি ও মধু", "দুধ ও ডাবের পানি"]'::jsonb,
+ 1,
+ 10);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('d0000000-0000-0000-0000-000000000005',
+ '40000000-0000-0000-0000-000000000002',
+ '৬ মাস বয়সী একটি শিশুর জন্য মিনিটে কতবার শ্বাস নেওয়াকে "দ্রুত শ্বাস" বলে ধরা হয়?',
+ 'How many breaths per minute is considered "fast breathing" for a 6-month-old infant?',
+ '["৪০ বা তার বেশিবার", "৫০ বা তার বেশিবার", "৬০ বা তার বেশিবার", "৭০ বা তার বেশিবার"]'::jsonb,
+ 1,
+ 5);
+
+INSERT INTO quizzes (id, video_id, question_bn, question_en, options_bn, correct_option_index, xp_reward) VALUES 
+('d0000000-0000-0000-0000-000000000006',
+ '40000000-0000-0000-0000-000000000002',
+ 'শিশুর শরীরের কোন দৃশ্যমান লক্ষণটি মারাত্মক নিউমোনিয়ার নির্দেশ করে?',
+ 'What visible physical sign on a child''s body indicates severe pneumonia?',
+ '["হাত-পায়ে পানি আসা", "শ্বাস নেওয়ার সময় বুক ডেবে যাওয়া", "গায়ে র্যাশ হওয়া", "চোখ হলুদ হয়ে যাওয়া"]'::jsonb,
+ 1,
+ 5);
+
+
+
+
+ Insert Badges
+ -- ============================================
+-- INSERT BADGES (Achievements for mothers)
+-- ============================================
+
+INSERT INTO badges (id, name_bn, name_en, icon_url, requirements, xp_bonus) VALUES 
+('e0000000-0000-0000-0000-000000000001',
+ 'নতুন মা',
+ 'New Mother',
+ 'https://via.placeholder.com/64x64.png?text=Badge+1',
+ '{"watch_videos": 1, "quiz_score": 60}'::jsonb,
+ 20);
+
+INSERT INTO badges (id, name_bn, name_en, icon_url, requirements, xp_bonus) VALUES 
+('e0000000-0000-0000-0000-000000000002',
+ 'সচেতন মা',
+ 'Aware Mother',
+ 'https://via.placeholder.com/64x64.png?text=Badge+2',
+ '{"watch_videos": 3, "quiz_score": 70}'::jsonb,
+ 40);
+
+INSERT INTO badges (id, name_bn, name_en, icon_url, requirements, xp_bonus) VALUES 
+('e0000000-0000-0000-0000-000000000003',
+ 'জ্ঞানী মা',
+ 'Knowledgeable Mother',
+ 'https://via.placeholder.com/64x64.png?text=Badge+3',
+ '{"watch_videos": 6, "quiz_score": 80}'::jsonb,
+ 60);
+
+INSERT INTO badges (id, name_bn, name_en, icon_url, requirements, xp_bonus) VALUES 
+('e0000000-0000-0000-0000-000000000004',
+ 'পুষ্টি বিশেষজ্ঞ',
+ 'Nutrition Expert',
+ 'https://via.placeholder.com/64x64.png?text=Badge+4',
+ '{"watch_videos": 8, "quiz_score": 90}'::jsonb,
+ 100);
+
+
+
+
+
+ Verify Data Insertion
+ -- Check videos count (should be 8)
+SELECT COUNT(*) as total_videos FROM educational_videos;
+
+-- Check quizzes count (should be 24 - 3 per video × 8 videos)
+SELECT COUNT(*) as total_quizzes FROM quizzes;
+
+-- Check badges count (should be 4)
+SELECT COUNT(*) as total_badges FROM badges;
+
+-- View all videos with their quizzes
+SELECT 
+    ev.title_bn,
+    ev.category,
+    COUNT(q.id) as quiz_count,
+    ev.xp_points
+FROM educational_videos ev
+LEFT JOIN quizzes q ON ev.id = q.video_id
+GROUP BY ev.id, ev.title_bn, ev.category, ev.xp_points
+ORDER BY ev.id;
+
+-- View sample data
+SELECT 
+    ev.title_bn as video_title,
+    q.question_bn as quiz_question,
+    q.options_bn as answer_options
+FROM educational_videos ev
+JOIN quizzes q ON ev.id = q.video_id
+LIMIT 5;

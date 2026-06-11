@@ -1,0 +1,183 @@
+{
+  "learning_module": {
+    "title": "Comprehensive Guidelines for the Care of Pregnant Women and Children",
+    "description": "An in-depth, source-backed learning module covering maternal health, newborn care, infant feeding, and malnutrition prevention.",
+    "modules": [
+      {
+        "module_id": 1,
+        "module_title": "Care for Pregnant and Lactating Women",
+        "lessons": [
+          {
+            "lesson_id": "1.1",
+            "lesson_title": "Nutrition and Diet During Pregnancy and Lactation",
+            "content": {
+              "Maternal_Nutrition": "A pregnant woman must eat a balanced diet consisting of energy-giving, body-building, and protective foods [1]. She should consume at least one extra handful of food per meal compared to her normal intake [2]. A lactating mother needs even more, requiring at least two extra handfuls of food per meal to support breast milk production and maternal recovery [2, 3].",
+              "Supplements": "Pregnant and lactating mothers must regularly take iron, folic acid, and calcium tablets as advised by health workers [2]. Iron and folic acid should be taken daily starting from the 4th month of pregnancy and continued for 3 months postpartum [4, 5]. Calcium tablets should be taken daily but never simultaneously with iron tablets; there must be at least a 2-hour gap [6, 7].",
+              "Vitamin_C_and_A": "Vitamin C-rich foods (like lemon, guava, and amla) should be consumed alongside iron-rich foods to help the body absorb iron effectively [8, 9]. Lactating mothers must take a high-dose Vitamin A capsule within 14 to 42 days after delivery [2, 4]."
+            },
+            "quiz": [
+              "1. How much extra food should a pregnant woman and a lactating woman eat per meal respectively?",
+              "2. How long should a mother continue taking iron and folic acid tablets after delivery?",
+              "3. Why must Vitamin C-rich foods be eaten alongside iron-rich foods?"
+            ]
+          },
+          {
+            "lesson_id": "1.2",
+            "lesson_title": "Antenatal Care, Rest, and Danger Signs",
+            "content": {
+              "Antenatal_Checkups": "A pregnant woman must visit a health center for a checkup at least four times during her pregnancy. The recommended schedule is: 1st visit within 16 weeks (4 months), 2nd between 24-28 weeks (6-7 months), 3rd at 32 weeks (8 months), and 4th at 36 weeks (9 months) [10, 11]. Regular weight monitoring is essential [10].",
+              "Rest_and_Lifestyle": "A pregnant woman needs at least 8 hours of sleep at night and 2 hours of rest during the day [10]. Heavy physical labor such as pumping a tube well, husking paddy, or fetching heavy water buckets must be strictly avoided [12].",
+              "Danger_Signs": "Families must be prepared to seek immediate emergency medical care if any of these five danger signs appear: 1. Bleeding (heavy bleeding or retained placenta), 2. Severe headache, blurry vision, or swelling (edema) of hands/feet, 3. High fever for more than three days or foul-smelling discharge, 4. Prolonged labor (lasting more than 12 hours or wrong presentation), 5. Convulsions during pregnancy, delivery, or postpartum [13, 14]."
+            },
+            "quiz": [
+              "1. What is the exact schedule for the four recommended antenatal checkups?",
+              "2. Name three physical tasks a pregnant woman must strictly avoid.",
+              "3. What are the five major danger signs during pregnancy and delivery?"
+            ]
+          }
+        ]
+      },
+      {
+        "module_id": 2,
+        "module_title": "Newborn Care (0-28 Days)",
+        "lessons": [
+          {
+            "lesson_id": "2.1",
+            "lesson_title": "Immediate Postpartum Care and Warmth",
+            "content": {
+              "Warmth_and_Hygiene": "Hypothermia (abnormally low body temperature) is a 'silent killer' for newborns. Immediately after birth, wipe the newborn with a clean, dry cloth and wrap them completely, including the head. Do not bathe the baby before 72 hours (3 days) [15-17].",
+              "Kangaroo_Mother_Care": "Place the newborn on the mother's abdomen/chest to provide skin-to-skin contact, known as Kangaroo Care, which helps regulate the baby's temperature [17].",
+              "Cord_and_Eye_Care": "Apply 7.1% chlorhexidine to the navel immediately after birth and apply absolutely nothing else [15].",
+              "Breathing_Emergencies": "If the baby is not breathing (asphyxia) or is turning blue, clear the airway by turning the baby on their side and carefully removing any visible mucus with a clean cloth. Lightly rub the baby's back or the soles of their feet to stimulate breathing [18, 19]."
+            },
+            "quiz": [
+              "1. Why is it strictly advised not to bathe a newborn before 72 hours?",
+              "2. What specific chemical should be applied to the newborn's umbilical cord?",
+              "3. How can a caregiver physically stimulate a newborn who is struggling to breathe?"
+            ]
+          },
+          {
+            "lesson_id": "2.2",
+            "lesson_title": "Breastfeeding Techniques and Colostrum",
+            "content": {
+              "The_Golden_Hour_and_Colostrum": "The baby must be put to the breast within 1 hour of birth to consume the first yellowish milk known as colostrum [15, 20]. Colostrum acts as the baby's first vaccine, containing vital antibodies that protect against pneumonia and diarrhea [21, 22].",
+              "Exclusive_Breastfeeding": "Exclusively breastfeed for the first 6 months (180 days). Not even a single drop of water, honey, or sugar water should be given [23-25].",
+              "Proper_Attachment_and_Positioning": "For successful breastfeeding, the baby's head and body must be in a straight line, facing the breast. The baby's mouth must be wide open, the lower lip turned outward, the chin touching the breast, and more of the dark area (areola) should be visible above the top lip than below [26, 27]. Feed frequently on demand, ensuring one breast is emptied before offering the other to ensure the baby gets both the watery foremilk and the fat-rich hindmilk [28]."
+            },
+            "quiz": [
+              "1. What is colostrum and why is it referred to as the baby's first vaccine?",
+              "2. Identify three visual signs that a baby is properly attached to the breast.",
+              "3. Why is it important to empty one breast completely before switching to the other?"
+            ]
+          },
+          {
+            "lesson_id": "2.3",
+            "lesson_title": "Recognizing Newborn Danger Signs",
+            "content": {
+              "Danger_Signs": "Caregivers must monitor newborns constantly. Seek immediate medical attention if the baby shows: 1. Sudden inability to suckle or drink breast milk. 2. Lethargy or unconsciousness. 3. High fever or an abnormally cold body. 4. Convulsions. 5. Fast breathing or severe chest indrawing. 6. Pus discharging from the navel or eyes. 7. Skin breaking out in pustules/rashes. 8. Swollen abdomen and continuous vomiting. 9. Jaundice lasting for more than 14 days [15]."
+            },
+            "quiz": [
+              "1. If a newborn suddenly stops suckling, what should the parents do?",
+              "2. Is a swollen abdomen with continuous vomiting considered a danger sign?",
+              "3. Jaundice is a danger sign if it persists for longer than how many days?"
+            ]
+          }
+        ]
+      },
+      {
+        "module_id": 3,
+        "module_title": "Infant and Young Child Complementary Feeding",
+        "lessons": [
+          {
+            "lesson_id": "3.1",
+            "lesson_title": "Introduction to Solid Foods and Portion Sizes",
+            "content": {
+              "Readiness_Signs": "At 6 months (181 days), breast milk alone is no longer sufficient. Signs a baby is ready for solid foods include: being able to sit up and hold their head steady, coordinating eyes/hands/mouth to pick up food, and the ability to swallow without pushing food back out [29].",
+              "6_to_8_months": "Feed 1/2 of a 250ml bowl of soft, mashed food 2 times a day [30, 31].",
+              "9_to_11_months": "Feed 1/2 of a 250ml bowl of semi-solid/solid food 3 times a day, plus 1-2 nutritious snacks [30, 31].",
+              "12_to_23_months": "Feed 1 full 250ml bowl of family food 3 times a day, plus 1-2 nutritious snacks [30, 32]."
+            },
+            "quiz": [
+              "1. What are the three physical signs that indicate a baby is ready for solid foods?",
+              "2. How much food (in ml or bowl fraction) should a 7-month-old eat, and how often?",
+              "3. At what age should a child transition to eating a full 250ml bowl 3 times a day?"
+            ]
+          },
+          {
+            "lesson_id": "3.2",
+            "lesson_title": "Food Diversity, Density, and Finger Foods",
+            "content": {
+              "Food_Diversity": "Daily meals must include items from at least four of the following food groups: grains/roots, pulses/beans, dairy, animal-source foods (meat/fish/eggs), dark green leafy vegetables, Vitamin A-rich fruits/vegetables, and other fruits/vegetables [33, 34].",
+              "Food_Density": "Food must be thick enough to stay on the spoon without dripping off. Over-diluted foods (like thin watery dal) do not provide enough energy [35, 36]. Add a moderate amount of oil or ghee to increase energy density [37, 38].",
+              "Finger_Foods_and_Responsive_Feeding": "Encourage independent eating by offering finger foods like cooked carrot sticks, boiled potatoes, soft fruits, and egg strips [39, 40]. Do not force-feed. Understand the difference between gagging (coughing/sputtering to clear the airway, which is normal) and choking (silent, pale/blue skin, which is an emergency) [41, 42]."
+            },
+            "quiz": [
+              "1. Why is it harmful to feed a child watery, over-diluted soups or dal?",
+              "2. Name four different food groups that should be included in a child's daily diet.",
+              "3. What is the difference between a baby gagging and a baby choking?"
+            ]
+          },
+          {
+            "lesson_id": "3.3",
+            "lesson_title": "Feeding During and After Illness",
+            "content": {
+              "During_Illness": "When a child is sick, they may lose their appetite. It is vital to breastfeed more frequently and offer small, frequent meals of their favorite soft foods [43, 44]. Never reduce food intake during illness.",
+              "Post_Illness_Recovery": "After the child recovers, their body needs to regain lost weight and repair tissue. Provide at least one extra meal every day for 1 to 2 weeks [43, 45]."
+            },
+            "quiz": [
+              "1. Should solid food portions be reduced if a child has a fever?",
+              "2. How long should you provide an extra meal to a child after they recover from an illness?",
+              "3. What is the most important fluid to increase when a nursing infant is sick?"
+            ]
+          }
+        ]
+      },
+      {
+        "module_id": 4,
+        "module_title": "Preventing Malnutrition and Managing Illnesses",
+        "lessons": [
+          {
+            "lesson_id": "4.1",
+            "lesson_title": "Understanding Malnutrition and Deficiencies",
+            "content": {
+              "Types_of_Undernutrition": "Stunting (low height for age due to chronic malnutrition), Wasting (low weight for height due to acute malnutrition), and Underweight (low weight for age) [46, 47].",
+              "Severe_Acute_Malnutrition_SAM": "Life-threatening conditions include Marasmus (severe wasting of fat and muscle, child looks like skin and bones, 'old man face') and Kwashiorkor (swelling/edema of feet, hands, and face due to protein deficiency) [48-50].",
+              "Micronutrient_Deficiencies": "Iron deficiency causes anemia (extreme fatigue, developmental delays) [51, 52]. Vitamin A deficiency causes night blindness and Bitot's spots [53, 54]. Iodine deficiency causes goiter and severe mental/physical retardation (cretinism) [55, 56]. Vitamin C deficiency causes scurvy (bleeding gums) [57, 58]. Vitamin D deficiency causes rickets (bending bones) [58, 59]."
+            },
+            "quiz": [
+              "1. What is the difference between Stunting and Wasting?",
+              "2. Which severe malnutrition condition is characterized by body swelling (edema)?",
+              "3. A lack of iodine in the diet can lead to which two conditions?"
+            ]
+          },
+          {
+            "lesson_id": "4.2",
+            "lesson_title": "Managing Diarrhea and Pneumonia",
+            "content": {
+              "Diarrhea_Management": "Diarrhea causes severe dehydration by draining water and essential salts from the body. For infants under 6 months, breastfeed frequently. For children over 6 months, give Oral Rehydration Solution (ORS) after every loose stool (10-12 teaspoons for children under 2 years; 20-40 teaspoons for children 2 years and older), along with daily Zinc tablets/syrup [60].",
+              "Pneumonia_Detection": "Pneumonia is a severe respiratory infection. Along with fever and cough, watch for 'fast breathing'. Fast breathing thresholds are: 60+ breaths per minute for 0-2 months; 50+ breaths per minute for 2-12 months; and 40+ breaths per minute for 1-5 years. Lower chest indrawing during inhalation is a critical danger sign requiring immediate hospitalization [61, 62]."
+            },
+            "quiz": [
+              "1. What two treatments are mandatory for a child over 6 months suffering from diarrhea?",
+              "2. How many breaths per minute indicates 'fast breathing' in a 3-month-old baby?",
+              "3. What physical chest movement is a critical danger sign of severe pneumonia?"
+            ]
+          },
+          {
+            "lesson_id": "4.3",
+            "lesson_title": "Hygiene, Food Safety, and Safe Storage",
+            "content": {
+              "Handwashing_and_Hygiene": "Both the caregiver's and the child's hands must be washed thoroughly with soap and flowing water for at least 20 seconds before food preparation, before feeding, and after using the toilet or cleaning the child's feces [63, 64].",
+              "Food_Storage": "Raw and cooked foods must be kept separate to avoid cross-contamination. Perishable foods (meat, dairy, cooked food) should be stored in a refrigerator below 4 degrees Celsius [65, 66]. Cooked food left at room temperature should be consumed within 2 hours [67, 68]. Food must always be covered to protect from flies and dust [63, 69]."
+            },
+            "quiz": [
+              "1. What is the minimum amount of time you should wash your hands with soap and water?",
+              "2. Cooked food left at room temperature should be consumed within how many hours?",
+              "3. At what temperature should perishable foods be stored in a refrigerator?"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
