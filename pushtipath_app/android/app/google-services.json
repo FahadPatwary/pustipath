@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1055700004483",
+    "project_id": "pustipath",
+    "storage_bucket": "pustipath.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1055700004483:android:4776fbf255f5ffa3e635b6",
+        "android_client_info": {
+          "package_name": "com.example.pushtipath_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAgmkje8okjmWxWU3m601v_Cbg4cfrowtQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
