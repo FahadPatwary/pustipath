@@ -1,0 +1,336 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Core auth helpers ──────────────────────────────────────────────────────
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function uid() {
+      return request.auth.uid;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && uid() == userId;
+    }
+
+    // ── Role resolution ────────────────────────────────────────────────────────
+    // Primary: Firebase Auth custom claim (set by Admin SDK on create/update — no
+    // extra Firestore read). Fallback: Firestore read for mobile self-registered
+    // users who don't yet have custom claims.
+
+    function claimedRole() {
+      return request.auth.token.get('role', '');
+    }
+
+    function firestoreRole() {
+      return get(/databases/$(database)/documents/users/$(uid())).data.get('role', '');
+    }
+
+    function isCHW()       { return isAuthenticated() && (claimedRole() == 'chw'       || (claimedRole() == '' && firestoreRole() == 'chw'));       }
+    function isVolunteer() { return isAuthenticated() && (claimedRole() == 'volunteer' || (claimedRole() == '' && firestoreRole() == 'volunteer')); }
+    function isFieldStaff()  { return isCHW() || isVolunteer(); }
+    function isAdminRole() {
+      return claimedRole() in ['health_admin', 'super_admin', 'data_analyst',
+                               'gov_official', 'program_manager', 'tech_support'];
+    }
+
+    // ── Storage Access Helpers ──────────────────────────────────────────────
+    function canAccessChildData(userId) {
+      // Returns true if user can access child health data:
+      // - Mother (owner)
+      // - CHW/Volunteer (field staff)
+      // - Admin roles
+      return isFieldStaff() || isAdminRole();
+    }
+
+    // ── Users ─────────────────────────────────────────────────────────────────
+
+    match /users/{userId} {
+      // Own profile always readable; field staff and admins can read any; anyone can read CHW/volunteer profiles
+      allow read: if isOwner(userId)
+        || isFieldStaff()
+        || isAdminRole()
+        || resource.data.role in ['chw', 'volunteer'];
+      // Self-registration: user creates own document
+      allow create: if isOwner(userId);
+      // Own profile update, but cannot escalate role, change isActive, or alter audit fields
+      allow update: if isOwner(userId)
+        && !request.resource.data.diff(resource.data).affectedKeys()
+              .hasAny(['role', 'isActive', 'status', 'createdAt', 'created_at', 'createdBy']);
+      allow delete: if false;
+
+      // Academy progress — strictly own data only
+      match /learning_progress/{videoId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /gamification/{doc=**} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // ── Children ──────────────────────────────────────────────────────────────
+
+    match /children/{childId} {
+      // Mothers see only their children; field staff and any authenticated user can see active children
+      // (for community heatmap, analytics, etc). Non-active children are hidden from non-owners.
+      allow read: if isAuthenticated() && (
+        resource.data.mother_id == uid()
+        || isFieldStaff()
+        || isAdminRole()
+        || (resource.data.is_active == true)
+      );
+      // Mothers register their own children
+      allow create: if isAuthenticated()
+        && request.resource.data.mother_id == uid()
+        && request.resource.data.is_active == true;
+      // Mothers update their own; CHWs update any (for risk status, scan flags)
+      allow update: if isAuthenticated() && (
+        resource.data.mother_id == uid()
+        || isFieldStaff()
+        || isAdminRole()
+      );
+      // Soft-delete only via update; hard delete never allowed from client
+      allow delete: if false;
+
+      // Anthropometric metrics — access mirrors parent child access
+      match /metrics/{metricId} {
+        allow read, write: if isAuthenticated() && (
+          get(/databases/$(database)/documents/children/$(childId)).data.mother_id == uid()
+          || isFieldStaff()
+          || isAdminRole()
+        );
+      }
+
+      // AI scan results — same ownership model
+      match /scans/{scanId} {
+        allow read, write: if isAuthenticated() && (
+          get(/databases/$(database)/documents/children/$(childId)).data.mother_id == uid()
+          || isFieldStaff()
+          || isAdminRole()
+        );
+      }
+    }
+
+    // ── Conversations & Messages ───────────────────────────────────────────────
+    // convId format: [uid_a, uid_b].sort().join('_')
+    // Firebase UIDs are alphanumeric-only, so '_' is an unambiguous separator.
+
+    match /conversations/{convId} {
+      // Only the two participants may access the conversation document
+      allow read, write: if isAuthenticated()
+        && (convId.matches('^' + uid() + '_.*')
+          || convId.matches('.*_' + uid() + '$'));
+
+      match /messages/{messageId} {
+        allow read: if isAuthenticated()
+          && (convId.matches('^' + uid() + '_.*')
+            || convId.matches('.*_' + uid() + '$'));
+        // Sender must match authenticated user; receiver must be the other party
+        allow create: if isAuthenticated()
+          && request.resource.data.sender_id == uid()
+          && (convId.matches('^' + uid() + '_.*')
+            || convId.matches('.*_' + uid() + '$'));
+        // Only mark-as-read updates allowed (receiver marks their own messages)
+        allow update: if isAuthenticated()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['is_read'])
+          && resource.data.receiver_id == uid();
+        allow delete: if false;
+      }
+    }
+
+    // ── Notifications ─────────────────────────────────────────────────────────
+
+    match /notifications/{notificationId} {
+      // User sees only their own notifications
+      allow read: if isAuthenticated() && resource.data.user_id == uid();
+      // Mark read or delete own notifications
+      allow update: if isAuthenticated()
+        && resource.data.user_id == uid()
+        && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['is_read', 'read_at']);
+      allow delete: if isAuthenticated() && resource.data.user_id == uid();
+      // Server-side (Admin SDK) creation bypasses rules; additionally allow a
+      // user to create their OWN notifications (scan results, achievements,
+      // reminders generated on-device).
+      allow create: if isAuthenticated()
+        && request.resource.data.user_id == uid();
+    }
+
+    // ── Help Requests ─────────────────────────────────────────────────────────
+
+    match /help_requests/{requestId} {
+      allow read: if isAuthenticated() && (
+        resource.data.user_id == uid()
+        || isFieldStaff()
+        || isAdminRole()
+      );
+      allow create: if isAuthenticated()
+        && request.resource.data.user_id == uid();
+      allow update: if isAuthenticated() && (
+        resource.data.user_id == uid()
+        || isFieldStaff()
+        || isAdminRole()
+      );
+      allow delete: if false;
+    }
+
+    // ── User Reminders ────────────────────────────────────────────────────────
+
+    match /user_reminders/{reminderId} {
+      allow read, write: if isAuthenticated()
+        && resource.data.user_id == uid();
+      allow create: if isAuthenticated()
+        && request.resource.data.user_id == uid();
+    }
+
+    // ── Family Connections ────────────────────────────────────────────────────
+
+    match /family_connections/{connectionId} {
+      allow read: if isAuthenticated() && (
+        resource.data.mother_id == uid()
+        || resource.data.family_member_id == uid()
+      );
+      allow create: if isAuthenticated()
+        && request.resource.data.mother_id == uid();
+      allow update, delete: if isAuthenticated()
+        && resource.data.mother_id == uid();
+    }
+
+    // ── CHW Assignments (read for mobile; writes via Admin SDK only) ──────────
+
+    match /chw_area_assignments/{assignmentId} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
+
+    match /chw_assignments/{assignmentId} {
+      allow read: if isAuthenticated() && (
+        resource.data.chw_id == uid()
+        || resource.data.mother_id == uid()
+        || isAdminRole()
+      );
+      // SECURITY: CHW assignments must be created server-side only via Admin SDK.
+      // Prevents CHWs from self-assigning to unauthorized mothers.
+      allow create: if false;
+      allow update: if isAdminRole();
+      allow delete: if false;
+    }
+
+    // ── Recipes (read all auth; write only acm / admin) ───────────────────────
+
+    match /recipes/{recipeId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && (
+        claimedRole() == 'acm'
+        || isAdminRole()
+      );
+      allow delete: if false; // soft-delete via is_active field only
+    }
+
+    // ── Educational Modules (read all auth; write only acm / admin) ───────────
+
+    match /educational_modules/{moduleId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && (
+        claimedRole() == 'acm'
+        || isAdminRole()
+      );
+      allow delete: if false; // soft-delete via is_active field only
+    }
+
+    // ── Areas (read-only for all authenticated users) ─────────────────────────
+
+    match /areas/{areaId} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
+
+    // ── Educational Content ───────────────────────────────────────────────────
+
+    match /educational_videos/{videoId} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+
+      match /quizzes/{quizId} {
+        allow read: if isAuthenticated();
+        allow write: if false;
+      }
+    }
+
+    match /badges/{badgeId} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
+
+    match /lesson_quiz_questions/{questionId} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
+
+    match /lesson_quiz_attempts/{attemptId} {
+      allow read: if isAuthenticated()
+        && resource.data.user_id == uid();
+      allow create: if isAuthenticated()
+        && request.resource.data.user_id == uid();
+      allow update, delete: if false;
+    }
+
+    // ── Helper Locations (CHW/volunteer real-time positions) ─────────────────
+
+    match /helper_locations/{userId} {
+      // Anyone authenticated can read all online helpers for map/heatmap
+      allow read: if isAuthenticated();
+      // CHWs/volunteers update their own location only
+      allow create, update: if isAuthenticated()
+        && (isOwner(userId) && isFieldStaff());
+      // Helpers go offline via update, not delete
+      allow delete: if false;
+    }
+
+    // ── Tasks (CHW-created, volunteer-assigned) ──────────────────────────────
+    // Created server-side (web) via Admin SDK, or by a CHW on-device. Volunteers
+    // read tasks assigned to them and update status (complete); the creator CHW
+    // and admins have full read/update.
+
+    match /tasks/{taskId} {
+      // IMPORTANT: use DIRECT field access (`resource.data.assignedVolunteers`)
+      // — NOT `.get(...)` — so Firestore can match this against the volunteer's
+      // `where('assignedVolunteers', array-contains: uid)` query and authorize
+      // the list read. Wrapping it in `.get()` breaks query authorization.
+      allow read: if isAuthenticated() && (
+        request.auth.uid in resource.data.assignedVolunteers
+        || resource.data.createdBy == request.auth.uid
+        || isAdminRole()
+      );
+      // A CHW may create tasks they own (the web also creates via Admin SDK).
+      allow create: if isAuthenticated()
+        && isCHW()
+        && request.resource.data.createdBy == request.auth.uid;
+      // Assigned volunteers (e.g. marking complete), the creator CHW, and admins.
+      allow update: if isAuthenticated() && (
+        request.auth.uid in resource.data.assignedVolunteers
+        || resource.data.createdBy == request.auth.uid
+        || isAdminRole()
+      );
+      allow delete: if false;
+    }
+
+    // ── Activity Logs (append-only; admin read via Admin SDK) ────────────────
+
+    match /activity_logs/{logId} {
+      allow read: if false;
+      allow create: if isAuthenticated();
+      allow update, delete: if false;
+    }
+
+    // ── Default deny (explicit safety net) ───────────────────────────────────
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

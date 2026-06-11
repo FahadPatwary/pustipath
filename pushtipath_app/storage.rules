@@ -1,0 +1,65 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    function isCHW() {
+      return request.auth.token.get('role', '') == 'chw';
+    }
+
+    function isAdmin() {
+      return request.auth.token.get('role', '') in ['health_admin', 'super_admin', 'data_analyst', 'gov_official', 'program_manager', 'tech_support'];
+    }
+
+    // User profile photos (public read, user can write own)
+    match /profile_photos/{userId}/{fileName} {
+      allow read: if true;
+      allow write: if isAuthenticated() && isOwner(userId);
+    }
+
+    // Child photos - restricted to mother, CHW, and admins ONLY
+    // Security: Prevents unauthorized access to child health data
+    match /child_photos/{childId}/{fileName} {
+      allow read: if isAuthenticated() && _canAccessChild(childId);
+      allow write: if isAuthenticated() && _canWriteChild(childId);
+    }
+
+    // Scan images - same access control as child photos
+    // Security: Scan images contain sensitive health assessment data
+    match /scans/{scanId}/{fileName} {
+      allow read: if isAuthenticated() && _canAccessChild(extractChildId(scanId));
+      allow write: if isAuthenticated() && _canWriteChild(extractChildId(scanId));
+    }
+
+    // Helper: Extract childId from scanId (format: childId_timestamp)
+    function extractChildId(scanId) {
+      return scanId.split('_')[0];
+    }
+
+    // Helper: Check if user can read child's data
+    function _canAccessChild(childId) {
+      return firestore.get(/databases/(default)/documents/children/$(childId)).data.mother_id == request.auth.uid
+        || isCHW()
+        || isAdmin();
+    }
+
+    // Helper: Check if user can write child's data (mother or admin only)
+    function _canWriteChild(childId) {
+      return firestore.get(/databases/(default)/documents/children/$(childId)).data.mother_id == request.auth.uid
+        || isAdmin();
+    }
+
+    // Default: deny all
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

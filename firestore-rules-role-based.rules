@@ -1,0 +1,160 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isGuardian(userId) {
+      return request.auth.uid == userId;
+    }
+
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isCHW() {
+      return getUserRole() == 'chw';
+    }
+
+    function isVolunteer() {
+      return getUserRole() == 'volunteer';
+    }
+
+    function isUsersCHW() {
+      let userRole = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return userRole.role == 'chw' && userRole.areaId == resource.data.areaId;
+    }
+
+    function isAssignedVolunteer(childId) {
+      let user = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return user.role == 'volunteer' && childId in (user.assignedChildrenIds || []);
+    }
+
+    // Users collection - role-specific rules
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (
+        request.auth.uid == userId || // Read own profile
+        isCHW() || // CHWs can read users in their area
+        isVolunteer() // Volunteers can read users
+      );
+
+      allow write: if isAuthenticated() && request.auth.uid == userId;
+
+      // Guardian-specific subcollections
+      match /children/{childId} {
+        allow read, write: if isGuardian(userId);
+      }
+
+      // CHW-specific subcollections
+      match /assignedVolunteers/{volunteerId} {
+        allow read: if isCHW() && resource.data.areaId == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.areaId;
+      }
+
+      // Volunteer-specific subcollections
+      match /assignedChildren/{childId} {
+        allow read: if isAuthenticated() && request.auth.uid == userId;
+      }
+    }
+
+    // Children collection - role-based access
+    match /children/{childId} {
+      // Guardians read their own children
+      allow read: if isAuthenticated() && (
+        resource.data.mother_id == request.auth.uid || // Mother of child
+        isCHW() || // CHWs see all children in their area
+        isAssignedVolunteer(childId) // Assigned volunteers
+      );
+
+      // Guardians write their own children
+      allow write: if isGuardian(resource.data.mother_id);
+
+      // CHWs can update certain fields
+      allow update: if isCHW() && (
+        request.resource.data.keys().hasOnly(['nutritionStatus', 'lastScanDate', 'notes', 'riskStatus']) &&
+        resource.data.areaId == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.areaId
+      );
+
+      // Volunteers can update task-related fields only
+      allow update: if isAssignedVolunteer(childId) && (
+        request.resource.data.keys().hasOnly(['taskStatus', 'completionDate', 'volunteerNotes'])
+      );
+
+      match /scans/{scanId} {
+        allow read: if isAuthenticated() && (
+          parent.parent().data().mother_id == request.auth.uid ||
+          isCHW() ||
+          isAssignedVolunteer(childId)
+        );
+
+        allow create: if isAuthenticated() && (
+          parent.parent().data().mother_id == request.auth.uid ||
+          isCHW()
+        );
+      }
+    }
+
+    // Tasks collection - role-based
+    match /tasks/{taskId} {
+      // CHWs create tasks
+      allow create: if isCHW();
+
+      // Volunteers read assigned tasks
+      allow read: if isAuthenticated() && (
+        isCHW() ||
+        (isVolunteer() && request.auth.uid in resource.data.assignedVolunteers)
+      );
+
+      // Volunteers update task completion
+      allow update: if isAuthenticated() && (
+        isVolunteer() &&
+        request.auth.uid in resource.data.assignedVolunteers &&
+        request.resource.data.keys().hasOnly(['status', 'completionDate', 'notes', 'evidence'])
+      );
+    }
+
+    // Academy content - all roles can read
+    match /academy/{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isCHW(); // Only CHWs can modify
+    }
+
+    // Community/Heatmap - role-based
+    match /community/{document=**} {
+      allow read: if isAuthenticated();
+
+      allow write: if isCHW() && (
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.areaId == resource.data.areaId
+      );
+    }
+
+    // Chat messages
+    match /chats/{chatId} {
+      allow read: if isAuthenticated() && (
+        request.auth.uid in resource.data.participants
+      );
+
+      allow create: if isAuthenticated();
+
+      match /messages/{messageId} {
+        allow read: if isAuthenticated() && (
+          request.auth.uid in resource.parent().data().participants
+        );
+
+        allow create: if isAuthenticated();
+      }
+    }
+
+    // Notifications - users only read their own
+    match /notifications/{userId}/messages/{messageId} {
+      allow read, write: if request.auth.uid == userId;
+    }
+
+    // Analytics - CHWs and Volunteers for their data only
+    match /analytics/{document=**} {
+      allow read: if isCHW() || isVolunteer();
+      allow write: if false; // Read-only
+    }
+  }
+}

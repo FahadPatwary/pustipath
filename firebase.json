@@ -1,0 +1,33 @@
+{
+  "firestore": {
+    "rules": "pushtipath_app/firestore.rules",
+    "indexes": "pushtipath_app/firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "pushtipath_app/storage.rules"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ]
+    }
+  ],
+  "hosting": {
+    "source": "pushtipath_web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "frameworksBackend": {
+      "region": "us-central1"
+    }
+  }
+}
