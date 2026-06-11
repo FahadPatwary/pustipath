@@ -1,0 +1,126 @@
+================================================================
+PUSTIPATH WEB DASHBOARD - AUTHENTICATION FIX
+================================================================
+
+PROBLEM: Login redirect loop (ERR_TOO_MANY_REDIRECTS)
+CAUSE: RLS policies causing infinite recursion
+FIX TIME: 2 minutes
+
+================================================================
+QUICK FIX (5 STEPS):
+================================================================
+
+1. OPEN SUPABASE DASHBOARD
+   → Go to SQL Editor
+
+2. RUN DELETE_ALL_POLICIES.SQL
+   → Copy content from: DELETE_ALL_POLICIES.sql
+   → Paste in Supabase SQL Editor
+   → Click RUN
+   → Wait for "✅ ALL policies deleted!"
+
+3. RUN VERIFY_DATABASE_STATE.SQL
+   → Copy content from: VERIFY_DATABASE_STATE.sql
+   → Paste in Supabase SQL Editor
+   → Click RUN
+   → Check for "🎉 ALL CHECKS PASSED!"
+
+4. RESTART DEV SERVER
+   → Press Ctrl+C (stop current server)
+   → Run: npm run dev
+
+5. CLEAR BROWSER & LOGIN
+   → Press Ctrl+Shift+Delete
+   → Clear cookies and cache
+   → Close all tabs
+   → Open: http://localhost:3000/login
+   → Email: admin@pustipath.health
+   → Password: Demo@2026
+
+================================================================
+IF ADMIN ACCOUNT DOESN'T EXIST:
+================================================================
+
+Try logging in with Health Admin instead:
+   → Email: health.admin@pustipath.health
+   → Password: Demo@2026
+
+Or create admin account:
+   1. Supabase → Authentication → Users → Add user
+   2. Email: admin@pustipath.health
+   3. Password: Demo@2026
+   4. Check "Auto Confirm Email"
+   5. Copy the UUID
+   6. Run SQL (replace UUID):
+      
+      INSERT INTO user_profiles (
+        id, email, full_name, phone_number, role,
+        is_active, status, division, district, upazila
+      ) VALUES (
+        'PASTE_UUID_HERE',
+        'admin@pustipath.health',
+        'System Administrator',
+        '+8801712345001',
+        'super_admin',
+        true, 'active', 'Dhaka', 'Dhaka', 'Mohammadpur'
+      );
+
+================================================================
+ALL DEMO ACCOUNTS (Password: Demo@2026):
+================================================================
+
+admin@pustipath.health           - Super Admin
+health.admin@pustipath.health    - Health Admin
+program.manager@pustipath.health - Program Manager
+data.analyst@pustipath.health    - Data Analyst
+gov.official@pustipath.health    - Gov Official
+ngo.partner@pustipath.health     - NGO Partner
+chw1@pustipath.health            - CHW
+chw2@pustipath.health            - CHW
+volunteer@pustipath.health       - Volunteer
+tech.support@pustipath.health    - Tech Support
+
+================================================================
+TROUBLESHOOTING:
+================================================================
+
+Still redirect loop?
+  → Check server logs for [AUTH] messages
+  → Run DELETE_ALL_POLICIES.sql again
+  → Make sure you restarted dev server
+  → Make sure you cleared browser cache
+
+Can't login?
+  → Check email spelling (no typos)
+  → Password is case-sensitive: Demo@2026
+  → Try health.admin@pustipath.health instead
+
+Database issues?
+  → Run VERIFY_DATABASE_STATE.sql
+  → Check output for ❌ errors
+  → Fix issues shown
+
+================================================================
+DOCUMENTATION:
+================================================================
+
+README_FIX_AUTH.md              - Complete guide (START HERE!)
+QUICK_START.md                  - Fast 5-minute fix
+AUTH_FIX_COMPLETE_GUIDE.md      - Full troubleshooting
+DELETE_ALL_POLICIES.sql         - Remove RLS policies (RUN FIRST!)
+VERIFY_DATABASE_STATE.sql       - Check database state
+CREATE_DEMO_ACCOUNTS.sql        - Create demo accounts
+
+================================================================
+WHAT WAS FIXED:
+================================================================
+
+✅ Added detailed logging to middleware.ts
+✅ Shows exact error when RLS recursion detected
+✅ Created SQL scripts to fix database
+✅ Created comprehensive documentation
+✅ Better error messages in console
+
+================================================================
+START NOW: Open README_FIX_AUTH.md and follow the steps!
+================================================================
