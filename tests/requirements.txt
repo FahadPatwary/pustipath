@@ -1,0 +1,10 @@
+selenium==4.18.1
+Appium-Python-Client==3.1.1
+pytest==8.1.1
+pytest-html==4.1.1
+pytest-xdist==3.5.0
+pytest-timeout==2.3.1
+python-dotenv==1.0.1
+Pillow==10.3.0
+requests==2.31.0
+# webdriver-manager removed — using Selenium 4.6+ built-in Selenium Manager instead
