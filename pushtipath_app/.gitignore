@@ -1,0 +1,1 @@
+*.class`n*.log`n*.pyc`n*.swp`n.DS_Store`n.buildlog/`n.history`n.idea/`n.vscode/`n**/doc/api/`n.dart_tool/`n.flutter-plugins`n.flutter-plugins-dependencies`n.packages`n.pub-cache/`n.pub/`n/build/`npubspec.lock`n.firebase/`nfirebase-debug.log`ndevtools_options.yaml`noutputs_onnx/`n*.bak`nfix_remaining_services.ps1`nupdate_auth_service.ps1`n*.env`n.env*`n.pytest_cache/`n__pycache__/
